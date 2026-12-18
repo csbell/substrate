@@ -72,7 +72,7 @@ Do not edit the `schema_migrations` ledger manually.
 1. Identify the previous binary reads and writes that use the changed objects.
 2. Check those operations against every new migration prefix.
 3. Use expand and contract when one prefix would break an operation.
-4. Add or update a test for the schema behavior.
+4. Add or update a test for the schema behavior, and keep `cmd/ateapi/internal/store/storecontract/testdata/stored_blobs/` green so dormant protobuf rows written by earlier minor releases (`v1.0`, `v1.1`, ...) remain readable and default-complete.
 5. Run the migration verifier and PostgreSQL store tests.
 
 ```sh
